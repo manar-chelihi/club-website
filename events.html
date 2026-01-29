@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Events</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e8f5e9 50%, #fff3e0 100%);
+      min-height: 100vh;
+      color: #1a1a2e;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 0, 0, 0.05);
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* Main Content */
+    main {
+      padding: 2rem;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      color: #666;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header .bar {
+      width: 4px;
+      height: 2rem;
+      border-radius: 2px;
+    }
+
+    .section-header.upcoming .bar {
+      background: linear-gradient(180deg, #f97316, #ea580c);
+    }
+
+    .section-header.all .bar {
+      background: linear-gradient(180deg, #667eea, #764ba2);
+    }
+
+    .section-header h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* Cards Container - Horizontal Scroll */
+    .cards-container {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding: 1rem 0.5rem 2rem;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .cards-container::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .cards-container::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 10px;
+    }
+  
+    .cards-container::-webkit-scrollbar-thumb {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      border-radius: 10px;
+    }
+
+    /* Event Card */
+    .event-card {
+      flex: 0 0 300px;
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .event-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .event-card.featured {
+      border: 2px solid;
+      border-image: linear-gradient(135deg, #f97316, #ea580c) 1;
+    }
+
+    /* Category Badge */
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+
+    .category-badge.academic {
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      color: #1e40af;
+    }
+
+    .category-badge.sports {
+      background: linear-gradient(135deg, #dcfce7, #bbf7d0);
+      color: #166534;
+    }
+
+    .category-badge.cultural {
+      background: linear-gradient(135deg, #fce7f3, #fbcfe8);
+      color: #be185d;
+    }
+
+    /* Days Until Badge */
+    .days-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: white;
+      padding: 0.3rem 0.6rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    .event-card h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #1a1a2e;
+    }
+
+    .event-card p {
+      color: #666;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    /* Event Details */
+    .event-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .event-detail {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    .event-detail .icon {
+      width: 16px;
+      height: 16px;
+      opacity: 0.7;
+    }
+
+    /* Section Spacing */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    /* Scroll Hint */
+    .scroll-hint {
+      text-align: center;
+      color: #999;
+      font-size: 0.85rem;
+      margin-top: -1rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+
+      .event-card {
+        flex: 0 0 280px;
+      }
+
+      main {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button class="back-btn" onclick="window.location.href='super_admin.html'">←</button>
+    <h1>School Events</h1>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-badge">
+        ✨ Discover What's Happening
+      </div>
+      <h2>What's Happening at School! 🎉</h2>
+      <p>Stay updated with all the exciting events, activities, and celebrations happening at our school.</p>
+    </section>
+
+    <!-- Upcoming Events -->
+    <section>
+      <div class="section-header upcoming">
+        <div class="bar"></div>
+        <h3>🔥 Happening Soon</h3>
+      </div>
+      <p class="scroll-hint">← Scroll to see more →</p>
+      <div class="cards-container" id="upcoming-cards">
+        <!-- Cards will be inserted by JavaScript -->
+      </div>
+    </section>
+
+    <!-- All Events -->
+    <section>
+      <div class="section-header all">
+        <div class="bar"></div>
+        <h3>📅 All Events</h3>
+      </div>
+      <p class="scroll-hint">← Scroll to see more →</p>
+      <div class="cards-container" id="all-cards">
+        <!-- Cards will be inserted by JavaScript -->
+      </div>
+    </section>
+
+  <script>
+    // Fetch events from database
+async function loadEvents() {
+  try {
+    const response = await fetch('http://localhost/web_dev_project2/get_events.php');
+    if (!response.ok) throw new Error(response.status);
+
+    const data = await response.json();
+
+    const eventsArray = Array.isArray(data)
+      ? data
+      : Array.isArray(data.events)
+        ? data.events
+        : [];
+
+    return eventsArray.map(event => ({
+      id: event.event_id,
+      title: event.event_title,
+      description: event.description,
+      date: event.date,
+      photo: event.photo,
+      category: 'academic',
+      time: 'TBD',
+      location: 'School Campus',
+      daysUntil: Math.ceil(
+        (new Date(event.date) - new Date()) / (1000 * 60 * 60 * 24)
+      )
+    }));
+  } catch (error) {
+    console.error('Error fetching events:', error);
+    return [];
+  }
+}
+
+
+      
+    // Category icons
+    const categoryIcons = {
+      academic: "📚",
+      sports: "⚽",
+      cultural: "🎭"
+    };
+
+    // Create event card HTML
+    function createEventCard(event, featured = false) {
+      return `
+        <div class="event-card ${featured ? 'featured' : ''}">
+          ${event.photo ? `<img src="${event.photo}" alt="${event.title}" style="width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 10px;">` : ''}
+          <div>
+            <span class="category-badge ${event.category}">
+              ${categoryIcons[event.category]} ${event.category}
+            </span>
+            ${event.daysUntil <= 7 && event.daysUntil >= 0 ? `<span class="days-badge">🔥 In ${event.daysUntil} days</span>` : ''}
+          </div>
+          <h4>${event.title}</h4>
+          <p>${event.description}</p>
+          <div class="event-details">
+            <div class="event-detail">
+              <span>📅</span>
+              <span>${event.date}</span>
+            </div>
+            <div class="event-detail">
+              <span>🕐</span>
+              <span>${event.time}</span>
+            </div>
+            <div class="event-detail">
+              <span>📍</span>
+              <span>${event.location}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Load, sort and render events after fetching from server
+    loadEvents().then(fetchedEvents => {
+      const events = fetchedEvents || [];
+
+      // Sort events by days until
+      const sortedEvents = [...events].sort((a, b) => a.daysUntil - b.daysUntil);
+
+      // Filter upcoming events (within 7 days)
+      const upcomingEvents = sortedEvents.filter(e => e.daysUntil <= 7 && e.daysUntil >= 0);
+
+      // Render upcoming events
+      const upcomingContainer = document.getElementById('upcoming-cards');
+      if (upcomingContainer) upcomingContainer.innerHTML = '';
+      upcomingEvents.forEach(event => {
+        if (upcomingContainer) upcomingContainer.innerHTML += createEventCard(event, true);
+      });
+
+      // Render all events
+      const allContainer = document.getElementById('all-cards');
+      if (allContainer) allContainer.innerHTML = '';
+      sortedEvents.forEach(event => {
+        if (allContainer) allContainer.innerHTML += createEventCard(event);
+      });
+    }).catch(err => console.error('Render events error:', err));
+  </script>
+</body>
+</html>
